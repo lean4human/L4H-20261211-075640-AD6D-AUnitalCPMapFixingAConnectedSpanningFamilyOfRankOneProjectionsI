@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T:M_n\\to M_n$ be a complex-linear, completely positive (all ampliations $\\mathrm{id}_k\\otimes T$ positive) and unital ($T(I)=I$) map. Let $(v_\\alpha)_{\\alpha\\in\\iota}$ be a family of unit vectors in $\\mathbb C^n$, indexed by an arbitrary set, that spans $\\mathbb C^n$ and satisfies $T(|v_\\alpha\\rangle\\langle v_\\alpha|)=|v_\\alpha\\rangle\\langle v_\\alpha|$ for all $\\alpha$. Join distinct indices $\\alpha,\\beta$ by an edge when $\\langle v_\\alpha,v_\\beta\\rangle\\neq0$. If this graph is connected, then $T=\\mathrm{id}_{M_n}$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen scoped ComplexOrder\n\n/-- Complete positivity of a linear map `T : M_κ → M_μ`: every ampliation\n`id_n ⊗ T` (applied blockwise to `M_n(M_κ) = M_{n × κ}`) maps positive\nsemidefinite matrices to positive semidefinite matrices. -/\ndef IsCP {κ μ : Type} [Fintype κ] [DecidableEq κ] [Fintype μ] [DecidableEq μ]\n    (T : Matrix κ κ ℂ →ₗ[ℂ] Matrix μ μ ℂ) : Prop :=\n  ∀ (n : ℕ) (X : Matrix (Fin n × κ) (Fin n × κ) ℂ), X.PosSemidef →\n    (Matrix.of fun (p q : Fin n × μ) =>\n      T (Matrix.of fun (a b : κ) => X (p.1, a) (q.1, b)) p.2 q.2).PosSemidef\n\n/-- Lemma 2: a unital CP map on `M_n` fixing the rank-one projections\n`|v_α⟩⟨v_α|` of a spanning family of unit vectors whose overlap graph\n(edge iff `⟨v_α, v_β⟩ ≠ 0`) is connected is the identity. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (T : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)\n    (ι : Type) (v : ι → Fin n → ℂ),\n    IsCP T →\n    T 1 = 1 →\n    (∀ α, dotProduct (star (v α)) (v α) = 1) →\n    (∀ α, T (Matrix.vecMulVec (v α) (star (v α))) = Matrix.vecMulVec (v α) (star (v α))) →\n    Submodule.span ℂ (Set.range v) = ⊤ →\n    (SimpleGraph.fromRel fun α β => dotProduct (star (v α)) (v β) ≠ 0).Connected →\n    T = LinearMap.id\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5d03cd6e8b99f1987e29183ae8fd288d14e9c316",
+  "reading": {
+    "en": {
+      "contribution": "Using a Kraus representation, fixing a rank-one projection forces every Kraus operator to have each fixed unit vector as an eigenvector, so the map commutes with these projections. Connectedness of the overlap graph makes the eigenvalues agree across the family, so each Kraus operator is a scalar. Spanning and unitality then show that the map is the identity.",
+      "credit": "Proved in this note by Haobo Ma and Wenlin Zhang. The projection-commutation step is a special case of Arias, Gheondea and Gudder (2002), Corollary 3.4.",
+      "motivation": "It is the engine behind the rigidity results of the note: once a CP Choi action is unital and fixes enough unitary Choi vectors, it must be trivial.",
+      "statement": "Let $T:M_n\\to M_n$ be a complex-linear, completely positive (all ampliations $\\mathrm{id}_k\\otimes T$ positive) and unital ($T(I)=I$) map. Let $(v_\\alpha)_{\\alpha\\in\\iota}$ be a family of unit vectors in $\\mathbb C^n$, indexed by an arbitrary set, that spans $\\mathbb C^n$ and satisfies $T(|v_\\alpha\\rangle\\langle v_\\alpha|)=|v_\\alpha\\rangle\\langle v_\\alpha|$ for all $\\alpha$. Join distinct indices $\\alpha,\\beta$ by an edge when $\\langle v_\\alpha,v_\\beta\\rangle\\neq0$. If this graph is connected, then $T=\\mathrm{id}_{M_n}$.",
+      "title": "A unital CP map fixing a connected spanning family of rank-one projections is the identity"
+    },
+    "zh": {
+      "contribution": "利用 Kraus 表示，固定秩一投影迫使每个 Kraus 算子以各固定单位向量为特征向量，从而该映射与这些投影交换。重叠图的连通性使特征值在整个向量族上一致，因此每个 Kraus 算子是标量。再由张成性与保幺性得该映射为恒等映射。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 在本文中证明。其中投影交换这一步是 Arias、Gheondea 与 Gudder（2002）Corollary 3.4 的特例。",
+      "motivation": "它是本文各刚性结果的核心引擎：一旦完全正的 Choi 作用保幺并固定足够多的酉 Choi 向量，它就必为平凡映射。",
+      "statement": "设 $T:M_n\\to M_n$ 为复线性、完全正（所有扩充 $\\mathrm{id}_k\\otimes T$ 为正）且保幺（$T(I)=I$）的映射。设 $(v_\\alpha)_{\\alpha\\in\\iota}$ 为 $\\mathbb C^n$ 中以任意集合为指标的单位向量族，它张成 $\\mathbb C^n$，且对所有 $\\alpha$ 有 $T(|v_\\alpha\\rangle\\langle v_\\alpha|)=|v_\\alpha\\rangle\\langle v_\\alpha|$。当 $\\langle v_\\alpha,v_\\beta\\rangle\\neq0$ 时，在不同指标 $\\alpha,\\beta$ 之间连边。若该图连通，则 $T=\\mathrm{id}_{M_n}$。",
+      "title": "固定一族连通且张成全空间的秩一投影的保幺完全正映射必为恒等"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-075640-AD6D-AUnitalCPMapFixingAConnectedSpanningFamilyOfRankOneProjectionsI",
+  "review_scope": {
+    "boundary_cases": "Connectedness in Mathlib includes nonemptiness of the index set; for $n\\ge1$ spanning already forces a nonempty family, so this adds nothing. A single vector ($n=1$) gives a connected one-vertex graph.",
+    "correspondence": {
+      "conclusion": "$T=\\mathrm{id}_{M_n}$.",
+      "correspondence": "The hypotheses are exactly those of Lemma 2: T is CP (`IsCP`) and unital (`T 1 = 1`), each v_α is a unit vector, T fixes `vecMulVec (v α) (star (v α))` = |v_α⟩⟨v_α|, the family spans ℂ^n, and the graph `SimpleGraph.fromRel` of nonzero overlaps ⟨v_α,v_β⟩ is connected; the conclusion is `T = LinearMap.id`. `fromRel` symmetrises the relation and removes loops, which matches 'join two indices'. Mathlib's `Connected` also requires the index set to be nonempty, which only affects the trivial n = 0 case. The index type is arbitrary, as in the source.",
+      "definitions": "Complete positivity: all ampliations $\\mathrm{id}_k\\otimes T$ are positive. Unital: $T(I)=I$. Rank-one projection onto unit vector $v$: $|v\\rangle\\langle v|$. Overlap graph on the index set: $\\alpha\\sim\\beta$ iff $\\alpha\\ne\\beta$ and $\\langle v_\\alpha,v_\\beta\\rangle\\ne0$.",
+      "hypotheses": "$T$ completely positive and unital; $\\|v_\\alpha\\|=1$; $T$ fixes each $|v_\\alpha\\rangle\\langle v_\\alpha|$; $\\mathrm{span}\\{v_\\alpha\\}=\\mathbb C^n$; overlap graph connected.",
+      "reviewer": "site-review-4S-muITl2iCC6ATqFMyrZsaBjALmz5fKuuX6Gc4KZXw",
+      "scope": "Original curated target direct-89097e6709f27611cf8f3656 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $T:M_n\\to M_n$ be a complex-linear, completely positive (all ampliations $\\mathrm{id}_k\\otimes T$ positive) and unital ($T(I)=I$) map. Let $(v_\\alpha)_{\\alpha\\in\\iota}$ be a family of unit vectors in $\\mathbb C^n$, indexed by an arbitrary set, that spans $\\mathbb C^n$ and satisfies $T(|v_\\alpha\\rangle\\langle v_\\alpha|)=|v_\\alpha\\rangle\\langle v_\\alpha|$ for all $\\alpha$. Join distinct indices $\\alpha,\\beta$ by an edge when $\\langle v_\\alpha,v_\\beta\\rangle\\neq0$. If this graph is connected, then $T=\\mathrm{id}_{M_n}$."
+    },
+    "dependencies": "Kraus representation of CP maps; the projection-commutation step is a special case of Arias-Gheondea-Gudder, Corollary 3.4.",
+    "domains": "$n\\in\\mathbb N$; $T$ a $\\mathbb C$-linear map $M_n\\to M_n$; index set $\\iota$ an arbitrary type; $v:\\iota\\to\\mathbb C^n$.",
+    "nonvacuity": "The identity map with the standard-basis-plus-$(1,1,\\dots,1)/\\sqrt n$ family, or the monomial Choi vectors $v_{p,q}$ in the proof of Theorem 1, satisfy all hypotheses.",
+    "preparer": "site-publication-5d03cd6e8b99f1987e29183ae8fd288d14e9c316",
+    "reviewer": "site-review-4S-muITl2iCC6ATqFMyrZsaBjALmz5fKuuX6Gc4KZXw",
+    "source_sha256": "3e87e7a602ede1578a0c52ccb66efc8b1a9483474a6c6c11a1bb1b188baf7be6",
+    "target_digest": "c4b97cac9f586662572ed2269edc2d5dcefe7ce4fc6019636738fdaca60dc324"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 97–101",
+    "path": "README.md",
+    "prior_credit": "Proved in this note by Haobo Ma and Wenlin Zhang. The projection-commutation step is a special case of Arias, Gheondea and Gudder (2002), Corollary 3.4.",
+    "revision": "5d03cd6e8b99f1987e29183ae8fd288d14e9c316",
+    "sha256": "3e87e7a602ede1578a0c52ccb66efc8b1a9483474a6c6c11a1bb1b188baf7be6"
+  },
+  "source_digest": "3e87e7a602ede1578a0c52ccb66efc8b1a9483474a6c6c11a1bb1b188baf7be6",
+  "sources": {
+    "README.md": {
+      "sha256": "3e87e7a602ede1578a0c52ccb66efc8b1a9483474a6c6c11a1bb1b188baf7be6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\n/-- Complete positivity of a linear map `T : M_κ → M_μ`: every ampliation\n`id_n ⊗ T` (applied blockwise to `M_n(M_κ) = M_{n × κ}`) maps positive\nsemidefinite matrices to positive semidefinite matrices. -/\ndef IsCP {κ μ : Type} [Fintype κ] [DecidableEq κ] [Fintype μ] [DecidableEq μ]\n    (T : Matrix κ κ ℂ →ₗ[ℂ] Matrix μ μ ℂ) : Prop :=\n  ∀ (n : ℕ) (X : Matrix (Fin n × κ) (Fin n × κ) ℂ), X.PosSemidef →\n    (Matrix.of fun (p q : Fin n × μ) =>\n      T (Matrix.of fun (a b : κ) => X (p.1, a) (q.1, b)) p.2 q.2).PosSemidef\n\n/-- Lemma 2: a unital CP map on `M_n` fixing the rank-one projections\n`|v_α⟩⟨v_α|` of a spanning family of unit vectors whose overlap graph\n(edge iff `⟨v_α, v_β⟩ ≠ 0`) is connected is the identity. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (T : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)\n    (ι : Type) (v : ι → Fin n → ℂ),\n    IsCP T →\n    T 1 = 1 →\n    (∀ α, dotProduct (star (v α)) (v α) = 1) →\n    (∀ α, T (Matrix.vecMulVec (v α) (star (v α))) = Matrix.vecMulVec (v α) (star (v α))) →\n    Submodule.span ℂ (Set.range v) = ⊤ →\n    (SimpleGraph.fromRel fun α β => dotProduct (star (v α)) (v β) ≠ 0).Connected →\n    T = LinearMap.id\n",
+    "state": "preparing",
+    "target_digest": "c4b97cac9f586662572ed2269edc2d5dcefe7ce4fc6019636738fdaca60dc324"
+  },
+  "target_id": "proposition"
+}
