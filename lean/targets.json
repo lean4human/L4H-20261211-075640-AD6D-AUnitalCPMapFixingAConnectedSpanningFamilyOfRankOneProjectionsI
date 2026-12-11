@@ -24,6 +24,30 @@
           "value": "它是本文各刚性结果的核心引擎：一旦完全正的 Choi 作用保幺并固定足够多的酉 Choi 向量，它就必为平凡映射。\n\n利用 Kraus 表示，固定秩一投影迫使每个 Kraus 算子以各固定单位向量为特征向量，从而该映射与这些投影交换。重叠图的连通性使特征值在整个向量族上一致，因此每个 Kraus 算子是标量。再由张成性与保幺性得该映射为恒等映射。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness in Mathlib includes nonemptiness of the index set; for $n\\ge1$ spanning already forces a nonempty family, so this adds nothing. A single vector ($n=1$) gives a connected one-vertex graph.",
+        "correspondence": {
+          "conclusion": "$T=\\mathrm{id}_{M_n}$.",
+          "correspondence": "The hypotheses are exactly those of Lemma 2: T is CP (`IsCP`) and unital (`T 1 = 1`), each v_α is a unit vector, T fixes `vecMulVec (v α) (star (v α))` = |v_α⟩⟨v_α|, the family spans ℂ^n, and the graph `SimpleGraph.fromRel` of nonzero overlaps ⟨v_α,v_β⟩ is connected; the conclusion is `T = LinearMap.id`. `fromRel` symmetrises the relation and removes loops, which matches 'join two indices'. Mathlib's `Connected` also requires the index set to be nonempty, which only affects the trivial n = 0 case. The index type is arbitrary, as in the source.",
+          "definitions": "Complete positivity: all ampliations $\\mathrm{id}_k\\otimes T$ are positive. Unital: $T(I)=I$. Rank-one projection onto unit vector $v$: $|v\\rangle\\langle v|$. Overlap graph on the index set: $\\alpha\\sim\\beta$ iff $\\alpha\\ne\\beta$ and $\\langle v_\\alpha,v_\\beta\\rangle\\ne0$.",
+          "hypotheses": "$T$ completely positive and unital; $\\|v_\\alpha\\|=1$; $T$ fixes each $|v_\\alpha\\rangle\\langle v_\\alpha|$; $\\mathrm{span}\\{v_\\alpha\\}=\\mathbb C^n$; overlap graph connected.",
+          "reviewer": "site-review-4S-muITl2iCC6ATqFMyrZsaBjALmz5fKuuX6Gc4KZXw",
+          "scope": "Original curated target direct-89097e6709f27611cf8f3656 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $T:M_n\\to M_n$ be a complex-linear, completely positive (all ampliations $\\mathrm{id}_k\\otimes T$ positive) and unital ($T(I)=I$) map. Let $(v_\\alpha)_{\\alpha\\in\\iota}$ be a family of unit vectors in $\\mathbb C^n$, indexed by an arbitrary set, that spans $\\mathbb C^n$ and satisfies $T(|v_\\alpha\\rangle\\langle v_\\alpha|)=|v_\\alpha\\rangle\\langle v_\\alpha|$ for all $\\alpha$. Join distinct indices $\\alpha,\\beta$ by an edge when $\\langle v_\\alpha,v_\\beta\\rangle\\neq0$. If this graph is connected, then $T=\\mathrm{id}_{M_n}$."
+        },
+        "dependencies": "Kraus representation of CP maps; the projection-commutation step is a special case of Arias-Gheondea-Gudder, Corollary 3.4.",
+        "domains": "$n\\in\\mathbb N$; $T$ a $\\mathbb C$-linear map $M_n\\to M_n$; index set $\\iota$ an arbitrary type; $v:\\iota\\to\\mathbb C^n$.",
+        "evidence": {
+          "audit_sha256": "fe693ec801d575f6265c891c95f2922a661590de66fbb41978ab18d83ccbcaae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd6a8b177ce455e35dac9f3377f9ba4bb271143be77c70b1bea9208de5f3d236"
+        },
+        "nonvacuity": "The identity map with the standard-basis-plus-$(1,1,\\dots,1)/\\sqrt n$ family, or the monomial Choi vectors $v_{p,q}$ in the proof of Theorem 1, satisfy all hypotheses.",
+        "preparer": "site-publication-5d03cd6e8b99f1987e29183ae8fd288d14e9c316",
+        "reviewer": "site-review-4S-muITl2iCC6ATqFMyrZsaBjALmz5fKuuX6Gc4KZXw",
+        "source_sha256": "3e87e7a602ede1578a0c52ccb66efc8b1a9483474a6c6c11a1bb1b188baf7be6",
+        "target_digest": "c4b97cac9f586662572ed2269edc2d5dcefe7ce4fc6019636738fdaca60dc324"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "5d03cd6e8b99f1987e29183ae8fd288d14e9c316",
         "sha256": "3e87e7a602ede1578a0c52ccb66efc8b1a9483474a6c6c11a1bb1b188baf7be6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c4b97cac9f586662572ed2269edc2d5dcefe7ce4fc6019636738fdaca60dc324"
     }
   }
