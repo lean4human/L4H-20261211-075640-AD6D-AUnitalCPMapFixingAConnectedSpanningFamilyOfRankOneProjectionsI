@@ -5,10 +5,10 @@ open scoped BigOperators Matrix ComplexOrder
 namespace FixedProjections
 
 variable {n : ℕ}
-local notation "Mat" => Matrix (Fin n) (Fin n) ℂ
+private abbrev SquareMatrix (n : ℕ) := Matrix (Fin n) (Fin n) ℂ
 
 private theorem kraus_sandwich_zero {H : Type*} [Fintype H]
-    (K : H → Mat) (P Q : Mat) (hPh : Pᴴ = P) (hQh : Qᴴ = Q) (hPP : P * P = P)
+    (K : H → SquareMatrix n) (P Q : SquareMatrix n) (hPh : Pᴴ = P) (hQh : Qᴴ = Q) (hPP : P * P = P)
     (hQP : Q * P = 0) (hfix : (∑ h, K h * P * (K h)ᴴ) = P) (h : H) :
     Q * K h * P = 0 := by
   let Y (h : H) := Q * K h * P
@@ -25,11 +25,11 @@ private theorem kraus_sandwich_zero {H : Type*} [Fintype H]
     ((Finset.sum_eq_zero_iff_of_nonneg (fun h _ => hn h)).mp htr h (Finset.mem_univ h))
 
 private theorem commute_of_fixed_projection {H : Type*} [Fintype H]
-    (K : H → Mat) (P : Mat) (hPh : Pᴴ = P) (hPP : P * P = P)
+    (K : H → SquareMatrix n) (P : SquareMatrix n) (hPh : Pᴴ = P) (hPP : P * P = P)
     (hone : (∑ h, K h * (K h)ᴴ) = 1)
     (hfix : (∑ h, K h * P * (K h)ᴴ) = P) (h : H) :
     K h * P = P * K h := by
-  let Q : Mat := 1 - P
+  let Q : SquareMatrix n := 1 - P
   have hQh : Qᴴ = Q := by simp [Q, Matrix.conjTranspose_sub, hPh]
   have hQP : Q * P = 0 := by simp [Q, Matrix.sub_mul, hPP]
   have hPQ : P * Q = 0 := by simp [Q, Matrix.mul_sub, hPP]
@@ -45,7 +45,7 @@ private theorem commute_of_fixed_projection {H : Type*} [Fintype H]
     _ = P * K h * (P + Q) := by rw [Matrix.mul_add, hright, add_zero]
     _ = P * K h := by rw [hPQsum, Matrix.mul_one]
 
-private def projection (v : Fin n → ℂ) : Mat := Matrix.vecMulVec v (star v)
+private def projection (v : Fin n → ℂ) : SquareMatrix n := Matrix.vecMulVec v (star v)
 
 private theorem projection_hermitian (v : Fin n → ℂ) : (projection v)ᴴ = projection v := by
   ext i j
@@ -62,14 +62,14 @@ private theorem projection_apply (v w : Fin n → ℂ) :
   change v i * dotProduct (star v) w = dotProduct (star v) w * v i
   exact mul_comm _ _
 
-private theorem aligned_eigenvalues {ι : Type} (v : ι → Fin n → ℂ) (M : Mat)
+private theorem aligned_eigenvalues {ι : Type} (v : ι → Fin n → ℂ) (M : SquareMatrix n)
     (hunit : ∀ a, dotProduct (star (v a)) (v a) = 1)
     (hcomm : ∀ a, M * projection (v a) = projection (v a) * M)
     (hgraph : (SimpleGraph.fromRel fun a b => dotProduct (star (v a)) (v b) ≠ 0).Connected)
     (hspan : Submodule.span ℂ (Set.range v) = ⊤) :
-    ∃ c : ℂ, M = c • (1 : Mat) := by
+    ∃ c : ℂ, M = c • (1 : SquareMatrix n) := by
   let eigenvalue (a : ι) := dotProduct (star (v a)) (M *ᵥ v a)
-  have hvec (a b : ι) := congrArg (fun N : Mat => N *ᵥ v b) (hcomm a)
+  have hvec (a b : ι) := congrArg (fun N : SquareMatrix n => N *ᵥ v b) (hcomm a)
   have heig (a : ι) : M *ᵥ v a = eigenvalue a • v a := by
     simpa only [← Matrix.mulVec_mulVec, projection_apply, hunit a, one_smul, eigenvalue] using hvec a a
   have hsame (a b : ι) (hab : dotProduct (star (v a)) (v b) ≠ 0) : eigenvalue a = eigenvalue b := by
@@ -91,14 +91,14 @@ private theorem aligned_eigenvalues {ι : Type} (v : ι → Fin n → ℂ) (M : 
     | nil => rfl
     | cons h _ ih => exact (hedge _ _ h).trans ih
   refine ⟨eigenvalue a₀, Matrix.mulVec_injective (funext fun x => ?_)⟩
-  have hlinear : M.mulVecLin = ((eigenvalue a₀) • (1 : Mat)).mulVecLin := by
+  have hlinear : M.mulVecLin = ((eigenvalue a₀) • (1 : SquareMatrix n)).mulVecLin := by
     apply LinearMap.ext_on hspan
     rintro _ ⟨a, rfl⟩
     simp [heig a, halign a]
   exact congrArg (fun f : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) => f x) hlinear
 
 theorem map_identity {H : Type*} [Fintype H]
-    (T : Mat →ₗ[ℂ] Mat) (K : H → Mat)
+    (T : SquareMatrix n →ₗ[ℂ] SquareMatrix n) (K : H → SquareMatrix n)
     (hK : ∀ X, T X = ∑ h, K h * X * (K h)ᴴ)
     (hunital : T 1 = 1)
     (ι : Type) (v : ι → Fin n → ℂ)
